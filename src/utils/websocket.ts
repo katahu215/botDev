@@ -1,5 +1,5 @@
 import { mainController } from "../game/mainContoller";
-import { catchCandy, payHalloween } from "../game/Halloween";
+import { catchCandy, payHalloween } from "../game/halloween";
 import { log } from "./logger";
 import { setSessionStore, sessionStore, settingsStore } from "./store";
 import { calculateType } from "./calculateType";

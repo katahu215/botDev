@@ -10,7 +10,7 @@ import { getAutoItemOptions } from "./sections/autoItemOptions";
 import { getHalloweenOptions } from "./sections/halloweenOptions";
 import { sessionStore } from "../../utils/store";
 import { modalService } from "../Component/modalService";
-import { ExtraMenu } from "./ExtmaMenu";
+import { getExtraOptions } from "./extraOptions.tsx";
 import { ComboMenu } from "./ComboMenu.tsx";
 
 export type TestModalProps = {
@@ -51,7 +51,7 @@ const TestModal = (props: TestModalProps): JSX.Element => {
           <Button class="Item" onClick={() => pushScreen(99)} iconName="auto-item">
             Автоинвентарь
           </Button>
-          <Button class="Item" onClick={() => modalService.open(ExtraMenu)} iconName="list">
+          <Button class="Item" onClick={() => pushScreen(1000)} iconName="list">
             Дополнительно
           </Button>
 
@@ -69,6 +69,7 @@ const TestModal = (props: TestModalProps): JSX.Element => {
     ...getLvlUpOptions(pushScreen),
     ...getCatchOptions(pushScreen),
 
+    ...getExtraOptions(pushScreen),
     ...getHealOptions(),
     ...getAutoItemOptions(),
 

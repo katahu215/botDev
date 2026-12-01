@@ -24,7 +24,8 @@
         background-color: var(--color-list);
         border-bottom-right-radius: 0.5rem;
         border-bottom-left-radius: 0.5rem;
-        box-shadow: 0 0 0.625rem 0 rgba(0, 0, 0, 0.3);
+        // box-shadow: 0 0 0.625rem 0 rgba(0, 0, 0, 0.3);
+        box-shadow: var(--shadow-menu);
         clip-path: inset(0 -0.625rem -0.625rem);
         padding: 0.5rem;
         padding-inline-end: max(0.5rem - var(--scrollbar-width), 0px);

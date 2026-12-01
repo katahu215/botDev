@@ -31,6 +31,13 @@
   --color-list: white;
   --color-text: black;
   --color--widget: var(--color-hover);
+
+  --bg-glass: rgba(255, 255, 255, 0.722);
+  --shadow-list: inset 0 1px 0 0 rgba(255, 255, 255, 0.851), inset 0 -1px 0 0 rgba(255, 255, 255, 0.549), 0 1px 4px 0 rgba(0, 0, 0, 0.051);
+
+  --color--bxs:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.851), inset 0 -1px 0 0 rgba(255, 255, 255, 0.549), inset 0 0.625rem 0.75rem -0.625rem rgba(255, 255, 255, 0.596), inset 0 -0.625rem 0.75rem -0.625rem rgba(255, 255, 255, 0.384),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0.25rem 1.25rem -0.25rem rgba(0, 0, 0, 0.161), 0 0 0 1px rgba(0, 0, 0, 0.031);
 }
 
 :host([data-theme="dark"]) {
@@ -44,6 +51,12 @@
   --color-bg-nav: rgb(44, 44, 44);
   --color-list: rgb(44, 44, 44);
   --color--widget: rgb(113, 117, 121);
+
+  --bg-glass: rgba(33, 33, 33, 0.702);
+  --shadow-list: inset 0 1px 0 0 rgba(255, 255, 255, 0.102), inset 0 -1px 0 0 rgba(255, 255, 255, 0.051), 0 1px 4px 0 rgba(0, 0, 0, 0.051);
+  --shadow-menu:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.102), inset 0 -1px 0 0 rgba(255, 255, 255, 0.051), inset 0 0.625rem 0.75rem -0.625rem rgba(255, 255, 255, 0.071), inset 0 -0.625rem 0.75rem -0.625rem rgba(255, 255, 255, 0.036),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.031), 0 0.25rem 1.25rem -0.25rem rgba(0, 0, 0, 0.478);
 }
 
 input {
@@ -106,14 +119,25 @@ button {
     display: flex;
     padding: 0.25rem;
     border-radius: 1rem;
-    background-color: var(--color-bg-nav);
-    box-shadow: 0 1px 5px -1px rgb(0 0 0 / 0.36);
+    // background-color: var(--color-bg-nav); // ушло в before
+    box-shadow: var(--shadow-menu); ///  0 1px 5px -1px rgb(0 0 0 / 0.36)
     transition:
       transform 0.2s cubic-bezier(0.2, 0, 0.2, 1),
       opacity 0.2s cubic-bezier(0.2, 0, 0.2, 1);
 
     .btn {
       border-radius: 1rem;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: inherit;
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(1.25rem) saturate(180%);
     }
   }
   &.open .navigation-content {
@@ -126,7 +150,8 @@ button {
 .List {
   border-radius: 0.5rem;
   background-color: var(--color-list);
-  box-shadow: 0 1px 4px #0000000d;
+  // box-shadow: 0 1px 4px #0000000d;
+  box-shadow: var(--shadow-list);
   padding: 0.25rem;
   margin: 5px;
 }
@@ -168,9 +193,21 @@ button {
       transform 0.2s ease-in,
       opacity 0.2s ease-in;
 
-    background-color: var(--color-bg);
+    // background-color: var(--color-bg);
+    box-shadow: var(--shadow-menu);
     padding: 0.25rem;
     border-radius: 0.5rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: inherit;
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(1.25rem) saturate(180%);
+    }
 
     .Item {
       padding: 0.125rem;
