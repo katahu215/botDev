@@ -8,6 +8,7 @@ export const win = window as any;
 
 export const defaultSettings: UserSettings = {
   isDarkTheme: false,
+  glassEffect: true,
 
   battle: {
     attackSkillId: 1,

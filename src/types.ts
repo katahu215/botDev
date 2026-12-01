@@ -62,6 +62,7 @@ interface ComboConfig {
 
 export interface UserSettings {
   isDarkTheme: boolean;
+  glassEffect: boolean;
 
   battle: {
     attackSkillId: number;

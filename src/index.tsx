@@ -47,5 +47,8 @@ createEffect(() => {
     rootElement.removeAttribute("data-theme");
   }
 });
+createEffect(() => {
+  rootElement.classList.toggle("no-glass-effect", !settingsStore.glassEffect);
+});
 document.body.appendChild(rootElement);
 render(() => <App />, appContainer);

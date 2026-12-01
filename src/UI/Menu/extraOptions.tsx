@@ -18,6 +18,7 @@ export const getExtraOptions = (pushScreen: (id: number) => void) => [
           Отключение
         </Button>
         <Switcher title="Ночной режим" checked={settingsStore.isDarkTheme} onChange={(value) => appService.updateSetting("isDarkTheme", value)} class="Item" />
+        <Switcher title="Эффект стекла" checked={settingsStore.glassEffect} onChange={(value) => appService.updateSetting("glassEffect", value)} class="Item" />
       </div>
     ),
   },

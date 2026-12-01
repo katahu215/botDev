@@ -26,16 +26,15 @@
   --color-separator: rgb(0, 0, 0, 0.10196);
   --color-prime: rgb(79 92 255);
   --color-secondary: rgb(112, 117, 121);
-  --color-bg: rgb(242, 242, 242);
-  --color-bg-nav: var(--color-bg);
   --color-list: white;
   --color-text: black;
   --color--widget: var(--color-hover);
+  --color-switcher: white;
 
+  --filter-glass: blur(1.25rem) saturate(180%);
   --bg-glass: rgba(255, 255, 255, 0.722);
   --shadow-list: inset 0 1px 0 0 rgba(255, 255, 255, 0.851), inset 0 -1px 0 0 rgba(255, 255, 255, 0.549), 0 1px 4px 0 rgba(0, 0, 0, 0.051);
-
-  --color--bxs:
+  --shadow-menu:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.851), inset 0 -1px 0 0 rgba(255, 255, 255, 0.549), inset 0 0.625rem 0.75rem -0.625rem rgba(255, 255, 255, 0.596), inset 0 -0.625rem 0.75rem -0.625rem rgba(255, 255, 255, 0.384),
     inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0.25rem 1.25rem -0.25rem rgba(0, 0, 0, 0.161), 0 0 0 1px rgba(0, 0, 0, 0.031);
 }
@@ -48,15 +47,23 @@
   --color-prime: rgb(79 92 255);
   --color-secondary: rgb(170, 170, 170);
   --color-bg: rgb(33, 33, 33);
-  --color-bg-nav: rgb(44, 44, 44);
   --color-list: rgb(44, 44, 44);
   --color--widget: rgb(113, 117, 121);
-
+  --color-switcher: rgb(33, 33, 33);
   --bg-glass: rgba(33, 33, 33, 0.702);
   --shadow-list: inset 0 1px 0 0 rgba(255, 255, 255, 0.102), inset 0 -1px 0 0 rgba(255, 255, 255, 0.051), 0 1px 4px 0 rgba(0, 0, 0, 0.051);
   --shadow-menu:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.102), inset 0 -1px 0 0 rgba(255, 255, 255, 0.051), inset 0 0.625rem 0.75rem -0.625rem rgba(255, 255, 255, 0.071), inset 0 -0.625rem 0.75rem -0.625rem rgba(255, 255, 255, 0.036),
     inset 0 0 0 1px rgba(255, 255, 255, 0.031), 0 0.25rem 1.25rem -0.25rem rgba(0, 0, 0, 0.478);
+}
+
+:host(.no-glass-effect) {
+  --filter-glass: none;
+  --bg-glass: rgb(242, 242, 242);
+}
+
+:host([data-theme="dark"].no-glass-effect) {
+  --bg-glass: rgb(33, 33, 33);
 }
 
 input {
@@ -112,6 +119,7 @@ button {
   pointer-events: none;
 
   .navigation-content {
+    position: relative;
     transform-origin: center;
     transform: scale(0.4) translateZ(0);
     opacity: 0;
@@ -119,8 +127,7 @@ button {
     display: flex;
     padding: 0.25rem;
     border-radius: 1rem;
-    // background-color: var(--color-bg-nav); // ушло в before
-    box-shadow: var(--shadow-menu); ///  0 1px 5px -1px rgb(0 0 0 / 0.36)
+    box-shadow: var(--shadow-menu);
     transition:
       transform 0.2s cubic-bezier(0.2, 0, 0.2, 1),
       opacity 0.2s cubic-bezier(0.2, 0, 0.2, 1);
@@ -137,7 +144,7 @@ button {
       pointer-events: none;
       border-radius: inherit;
       background-color: var(--bg-glass);
-      backdrop-filter: blur(1.25rem) saturate(180%);
+      backdrop-filter: var(--filter-glass);
     }
   }
   &.open .navigation-content {
@@ -185,6 +192,7 @@ button {
   pointer-events: none;
 
   .drops-content {
+    position: relative;
     opacity: 0;
     transform: scale(0.4);
     transform-origin: right;
@@ -193,7 +201,6 @@ button {
       transform 0.2s ease-in,
       opacity 0.2s ease-in;
 
-    // background-color: var(--color-bg);
     box-shadow: var(--shadow-menu);
     padding: 0.25rem;
     border-radius: 0.5rem;
@@ -206,7 +213,7 @@ button {
       pointer-events: none;
       border-radius: inherit;
       background-color: var(--bg-glass);
-      backdrop-filter: blur(1.25rem) saturate(180%);
+      backdrop-filter: var(--filter-glass);
     }
 
     .Item {
