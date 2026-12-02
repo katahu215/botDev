@@ -14,11 +14,11 @@
 
   // transition: border-radius 0.2s ease-in-out;
 
-  // &.search {
-  //   box-shadow: 0 0 0.625rem 0 rgba(0, 0, 0, 0.3);
-  //   border-bottom-right-radius: 0;
-  //   border-bottom-left-radius: 0;
-  // }
+  &.search {
+    // box-shadow: 0 0 0.625rem 0 rgba(0, 0, 0, 0.3);
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+  }
 
   // &.search {
   //   input {
