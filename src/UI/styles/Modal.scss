@@ -41,8 +41,7 @@
   .modal-dialog {
     width: 250px;
     border-radius: 1rem;
-    // background-color: var(--color-bg);
-    box-shadow: var(--shadow-menu); // 0 5px 20px rgba(0, 0, 0, 0.3)
+    box-shadow: var(--shadow-glass);
     pointer-events: auto;
     overflow: hidden;
 

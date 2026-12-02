@@ -21,38 +21,44 @@
   --font-x-small: 0.75rem;
 
   --scrollbar-width: 8px;
-  --color-icon: rgb(171, 175, 177);
   --color-hover: rgba(0, 0, 0, 0.067);
   --color-separator: rgb(0, 0, 0, 0.10196);
   --color-prime: rgb(79 92 255);
   --color-secondary: rgb(112, 117, 121);
-  --color-list: white;
+  --color-island: white;
   --color-text: black;
   --color--widget: var(--color-hover);
   --color-switcher: white;
 
   --filter-glass: blur(1.25rem) saturate(180%);
   --bg-glass: rgba(255, 255, 255, 0.722);
-  --shadow-list: inset 0 1px 0 0 rgba(255, 255, 255, 0.851), inset 0 -1px 0 0 rgba(255, 255, 255, 0.549), 0 1px 4px 0 rgba(0, 0, 0, 0.051);
-  --shadow-menu:
+  // --shadow-list: inset 0 1px 0 0 rgba(255, 255, 255, 0.851), inset 0 -1px 0 0 rgba(255, 255, 255, 0.549), 0 1px 4px 0 rgba(0, 0, 0, 0.051);
+  --shadow-island:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.851), inset 0 -1px 0 0 rgba(255, 255, 255, 0.549), inset 0 0.625rem 0.75rem -0.625rem rgba(255, 255, 255, 0.596), inset 0 -0.625rem 0.75rem -0.625rem rgba(255, 255, 255, 0.384),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  --shadow-glass:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.851), inset 0 -1px 0 0 rgba(255, 255, 255, 0.549), inset 0 0.625rem 0.75rem -0.625rem rgba(255, 255, 255, 0.596), inset 0 -0.625rem 0.75rem -0.625rem rgba(255, 255, 255, 0.384),
     inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0.25rem 1.25rem -0.25rem rgba(0, 0, 0, 0.161), 0 0 0 1px rgba(0, 0, 0, 0.031);
 }
 
 :host([data-theme="dark"]) {
   --color-text: white;
-  --color-icon: rgb(171, 175, 177);
   --color-hover: rgba(0, 0, 0, 0.4);
   --color-separator: rgba(255, 255, 255, 0.10196);
   --color-prime: rgb(79 92 255);
   --color-secondary: rgb(170, 170, 170);
   --color-bg: rgb(33, 33, 33);
-  --color-list: rgb(44, 44, 44);
+
+  --color-island: rgb(44, 44, 44);
   --color--widget: rgb(113, 117, 121);
   --color-switcher: rgb(33, 33, 33);
   --bg-glass: rgba(33, 33, 33, 0.702);
-  --shadow-list: inset 0 1px 0 0 rgba(255, 255, 255, 0.102), inset 0 -1px 0 0 rgba(255, 255, 255, 0.051), 0 1px 4px 0 rgba(0, 0, 0, 0.051);
-  --shadow-menu:
+  // --shadow-list: inset 0 1px 0 0 rgba(255, 255, 255, 0.102), inset 0 -1px 0 0 rgba(255, 255, 255, 0.051), 0 1px 4px 0 rgba(0, 0, 0, 0.051);
+
+  --shadow-island:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.102), inset 0 -1px 0 0 rgba(255, 255, 255, 0.051), inset 0 0.625rem 0.75rem -0.625rem rgba(255, 255, 255, 0.071), inset 0 -0.625rem 0.75rem -0.625rem rgba(255, 255, 255, 0.036),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.031);
+  --shadow-glass:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.102), inset 0 -1px 0 0 rgba(255, 255, 255, 0.051), inset 0 0.625rem 0.75rem -0.625rem rgba(255, 255, 255, 0.071), inset 0 -0.625rem 0.75rem -0.625rem rgba(255, 255, 255, 0.036),
     inset 0 0 0 1px rgba(255, 255, 255, 0.031), 0 0.25rem 1.25rem -0.25rem rgba(0, 0, 0, 0.478);
 }
@@ -127,7 +133,7 @@ button {
     display: flex;
     padding: 0.25rem;
     border-radius: 1rem;
-    box-shadow: var(--shadow-menu);
+    box-shadow: var(--shadow-glass);
     transition:
       transform 0.2s cubic-bezier(0.2, 0, 0.2, 1),
       opacity 0.2s cubic-bezier(0.2, 0, 0.2, 1);
@@ -156,22 +162,21 @@ button {
 
 .List {
   border-radius: 0.5rem;
-  background-color: var(--color-list);
-  // box-shadow: 0 1px 4px #0000000d;
-  box-shadow: var(--shadow-list);
+  background-color: var(--color-island);
+  box-shadow: var(--shadow-island);
   padding: 0.25rem;
   margin: 5px;
 }
 
 .Confirm {
-  .Input {
-    border: 1px solid #ccc;
-    width: 100%;
+  // .Input {
+  //   border: 1px solid #ccc;
+  //   width: 100%;
 
-    input {
-      width: 100%;
-    }
-  }
+  //   input {
+  //     width: 100%;
+  //   }
+  // }
 
   .button-container {
     margin-top: 0.5rem;
@@ -201,7 +206,7 @@ button {
       transform 0.2s ease-in,
       opacity 0.2s ease-in;
 
-    box-shadow: var(--shadow-menu);
+    box-shadow: var(--shadow-glass);
     padding: 0.25rem;
     border-radius: 0.5rem;
 
