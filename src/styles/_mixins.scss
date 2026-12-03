@@ -1,0 +1,14 @@
+@mixin glass {
+  background-color: var(--color-island);
+  backdrop-filter: var(--filter-glass);
+}
+
+@mixin glass-layer {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  @include glass;
+}

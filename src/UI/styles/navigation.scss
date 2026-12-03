@@ -1,0 +1,47 @@
+@use "../../styles/mixins" as *;
+
+.navigation-menu {
+  position: absolute;
+  top: 140px;
+  left: 50%;
+  translate: -50% 0;
+  pointer-events: none;
+
+  .navigation-content {
+    position: relative;
+    display: flex;
+
+    padding: 0.25rem;
+    border-radius: 1rem;
+    box-shadow: var(--shadow-glass);
+    pointer-events: none;
+
+    transform-origin: center;
+    transform: scale(0.4) translateZ(0);
+    opacity: 0;
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+
+    &::before {
+      @include glass-layer;
+    }
+  }
+  &.open .navigation-content {
+    transform: scale(1) translateZ(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+}
+@media (max-width: 768px) {
+  .navigation-menu {
+    left: auto;
+    right: 0;
+    translate: 0 0;
+    z-index: 2000;
+    .navigation-content {
+      flex-direction: column;
+      transform-origin: right;
+    }
+  }
+}

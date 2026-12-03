@@ -1,0 +1,127 @@
+@use "./mixins";
+@use "./icons";
+@use "../UI/styles/drop";
+@use "../UI/styles/navigation";
+@use "../UI/styles/combo";
+@use "../UI/styles/confirm";
+@use "../UI/styles/modal";
+@use "../UI/styles/button";
+@use "../UI/styles/input";
+@use "../UI/styles/switcher";
+@use "../UI/styles/radio";
+@use "../UI/styles/checkBox";
+@use "../UI/styles/transition";
+@use "../UI/styles/authorization";
+@use "../UI/styles/monsterMenu";
+@use "../UI/styles/slider";
+
+:host {
+  --font-medium: 1rem;
+  --font-small: 0.875rem;
+  --font-x-small: 0.75rem;
+
+  --scrollbar-width: 8px;
+  --color-hover: rgba(0, 0, 0, 0.067);
+  --color-separator: rgba(0, 0, 0, 0.10196);
+  --color-prime: rgb(79 92 255);
+  --color-secondary: rgb(112, 117, 121);
+  --color-text: black;
+  --color--widget: var(--color-hover);
+  --color-switcher: white;
+
+  --color-island: rgba(255, 255, 255, 0.72);
+  --color-ground: rgb(255, 255, 255);
+  --filter-glass: blur(1.25rem) saturate(180%);
+
+  --shadow-category: inset 0 1px 1px 0 rgba(255, 255, 255, 0.851), inset 0 -1px 0 0 rgba(255, 255, 255, 0.549), 0 1px 4px 0 rgba(0, 0, 0, 0.051);
+  --shadow-island: inset 0 1px 0 0 rgba(255, 255, 255, 0.851), inset 0 -1px 0 0 rgba(255, 255, 255, 0.549), 0 1px 4px 0 rgba(0, 0, 0, 0.051);
+
+  --shadow-glass:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.851), inset 0 -1px 0 0 rgba(255, 255, 255, 0.549), inset 0 0.625rem 0.75rem -0.625rem rgba(255, 255, 255, 0.5957), inset 0 -0.625rem 0.75rem -0.625rem rgba(255, 255, 255, 0.3843),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+:host([data-theme="dark"]) {
+  --color-text: white;
+  --color-hover: rgba(0, 0, 0, 0.4);
+  --color-separator: rgba(255, 255, 255, 0.10196);
+  --color-prime: rgb(135, 116, 225);
+  --color-secondary: rgb(170, 170, 170);
+  --color--widget: rgb(113, 117, 121);
+  --color-switcher: rgb(33, 33, 33);
+
+  --color-island: rgba(33, 33, 33, 0.72);
+  --color-ground: rgb(33, 33, 33);
+
+  --shadow-category: inset 0 1px 1px 0 rgba(255, 255, 255, 0.102), inset 0 -1px 0 0 rgba(255, 255, 255, 0.051), 0 1px 4px 0 rgba(0, 0, 0, 0.051);
+
+  --shadow-island: inset 0 1px 0 0 rgba(255, 255, 255, 0.102), inset 0 -1px 0 0 rgba(255, 255, 255, 0.051), 0 1px 4px 0 rgba(0, 0, 0, 0.051);
+  --shadow-glass:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.102), inset 0 -1px 0 0 rgb(255 255 255 / 0.051), inset 0 0.625rem 0.75rem -0.625rem rgb(255 255 255 / 0.0716), inset 0 -0.625rem 0.75rem -0.625rem rgb(255 255 255 / 0.0357),
+    inset 0 0 0 1px rgb(255 255 255 / 0.031);
+}
+:host(.no-glass-effect) {
+  --filter-glass: none;
+  --color-island: rgb(242, 242, 242);
+}
+:host([data-theme="dark"].no-glass-effect) {
+  --color-island: rgb(33, 33, 33);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+input {
+  color: var(--color-text);
+  border: none;
+  outline: none;
+  background-color: transparent;
+  padding: 0;
+  margin: 0;
+}
+button {
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background-color: transparent;
+  outline: none;
+}
+
+#app-root {
+  font-family: "Roboto", sans-serif;
+  font-size: var(--font-small);
+  color: var(--color-text);
+}
+
+.Item {
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+  gap: 0.25rem;
+}
+.custom-scroll {
+  overflow: hidden scroll;
+  &::-webkit-scrollbar {
+    width: var(--scrollbar-width);
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(90, 90, 90, 0.6);
+    border: 2px solid transparent;
+    background-clip: content-box;
+    border-radius: 100px;
+  }
+}
+
+.List {
+  border-radius: 0.5rem;
+  background-color: var(--color-island);
+  box-shadow: var(--shadow-island);
+  padding: 0.25rem;
+  margin: 5px;
+}

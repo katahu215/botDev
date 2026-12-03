@@ -1,0 +1,35 @@
+@use "../../styles/mixins" as *;
+.Drops {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  pointer-events: none;
+
+  .drops-content {
+    padding: 0.25rem;
+    border-radius: 0.5rem;
+    background-color: var(--color-ground);
+    box-shadow: var(--shadow-glass);
+
+    opacity: 0;
+    transform: scale(0.4);
+    transform-origin: right;
+    will-change: transform, opacity;
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+
+    .Item {
+      padding: 0.125rem;
+      font-size: var(--font-x-small);
+    }
+  }
+
+  &.open {
+    pointer-events: auto;
+    .drops-content {
+      transform: scale(1) !important;
+      opacity: 1 !important;
+    }
+  }
+}

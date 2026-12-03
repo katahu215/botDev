@@ -28,18 +28,18 @@ const Confirm = (props: ConfirmProps) => {
       <div class="Confirm">
         <div class="List">
           <Show when={props.text}>
-            <div style={{ "text-align": "center", padding: "0.25rem", "font-size": "var(--font-x-small)" }}>{props.text}</div>
+            <div class="confirm-content">{props.text}</div>
           </Show>
-          <form onSubmit={handleConfirm} class="confirm-content">
+          <form onSubmit={handleConfirm}>
             <Show when={props.showInput}>
               <Input value={inputValue()} onInput={setInputValue} placeholder={props.inputPlaceholder} isNumber />
             </Show>
 
             <div class="button-container">
-              <Button type="submit" class="Item">
+              <Button class="Item cn" type="submit">
                 Подтвердить
               </Button>
-              <Button class="Item" onClick={handleClose}>
+              <Button class="Item cn" onClick={handleClose}>
                 Отмена
               </Button>
             </div>

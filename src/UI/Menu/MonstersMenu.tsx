@@ -59,8 +59,8 @@ const MonstersMenu = (props: ModalProps) => {
 
   return (
     <Modal title="Монстры" draggable {...props}>
-      <div class="Category">
-        <div class="categoty-header">
+      <div class="Monsters">
+        <div class="monsters-header">
           <Search />
           <Button
             class="Item round"
@@ -157,7 +157,7 @@ const SubMonsterMenu = (props: SubMonsterMenuProps) => {
   const filteredCategories = () => categories.filter((c: Category) => c.id !== monster()?.cat);
 
   return (
-    <Modal title={`Переместить ${monster()?.name ?? ""} в`} headerClass="central" noClose={true} {...props}>
+    <Modal title={`Переместить ${monster()?.name ?? ""} в`} headerClass="center" noClose={true} {...props}>
       <For each={filteredCategories()}>
         {(category) => (
           <Button

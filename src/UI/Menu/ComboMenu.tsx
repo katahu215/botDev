@@ -174,7 +174,7 @@ const ComboStep = (props: { slot: ComboKey; onEditAttack: (index: number) => voi
                 Сменить на:
               </Button>
             </Show>
-            <Button iconName="broom" class="Item icon" onClick={() => removeStep(props.slot, index())} />
+            <Button iconName="broom" class="Item" onClick={() => removeStep(props.slot, index())} />
           </div>
         )}
       </For>

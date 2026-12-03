@@ -1,7 +1,7 @@
 /* @refresh reload */
 import { render } from "solid-js/web";
 import App from "./App.tsx";
-import styles from "./index.scss?inline";
+import styles from "./styles/index.scss?inline";
 import { createEffect } from "solid-js";
 import { settingsStore } from "./utils/store.ts";
 
