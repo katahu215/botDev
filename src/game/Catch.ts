@@ -124,14 +124,12 @@ export const useBall = async (ball: number): Promise<boolean> => {
 
   let waiter = waitForResponse("/do/pokes/load/list");
   await ActionClick.handleClick({ selector: "#divFightI .ball.clickable" });
-  await waiter;
+  const result = await waiter;
   await delayInterface();
 
-  waiter = waitForResponse("/do/items/fightlist");
   await ActionClick.handleContextClick({ searchText: "Использовать предмет" });
-  const result: any = await waiter;
   const ballIndex = result.object.items.findIndex((item: any) => item[3] === ball);
-
+  console.log(ballIndex);
   if (ballIndex === -1) return false;
 
   // тут тоже

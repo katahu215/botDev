@@ -5,9 +5,10 @@
     text-wrap: nowrap;
   }
 
-  .Button {
-    position: static;
+  .Button:last-child {
+    width: auto;
   }
+
   .buttons-container {
     .Button {
       justify-content: center;

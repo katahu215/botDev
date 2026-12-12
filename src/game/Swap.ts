@@ -15,7 +15,7 @@ export const swap = async (targetId: number) => {
 
     await delayInterface();
 
-    const matchedMonster = result.object.find((m: any) => m.id === targetId && (m.hp / m.hp_max) * 100 > settingsStore.survival.minHpPercent);
+    const matchedMonster = result.object.pokes.find((m: any) => m.id === targetId && (m.hp / m.hp_max) * 100 > settingsStore.survival.minHpPercent);
     if (!matchedMonster) {
       log("Монстр для замены отсутствует или мало хп.");
       return false;

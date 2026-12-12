@@ -319,6 +319,7 @@ const teleportArea = async (target: string): Promise<boolean | void> => {
     await wait;
 
     wait = waitForResponse("/do/diary/tournaments/load");
+
     await ActionClick.handleClick({ selector: ".panel.paneldiary .tabControls div", index: 4, mobileDocker: true });
     await wait;
 

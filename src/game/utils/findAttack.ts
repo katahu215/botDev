@@ -28,7 +28,6 @@ export const findAttack = (target: string | number) => {
   } else if (typeof target === "string") {
     attack = monsterArray.find((m) => m.title === target);
   }
-
   const notFound = !attack;
 
   if (attack) {
@@ -37,8 +36,10 @@ export const findAttack = (target: string | number) => {
   }
 
   //// 13 призрак 12 обычка
+  // 7 - воздух 10 земля
 
   const isGhost = sessionStore.opponentMonster.typ.includes(13);
+  const isFlight = sessionStore.opponentMonster.typ.includes(7);
 
   const usableAttacks = monsterArray.filter((m) => {
     if (ignoreAttack.includes(m.title)) return false;
@@ -48,11 +49,11 @@ export const findAttack = (target: string | number) => {
     if (!isAttackUsable(m, moveElement)) return false;
 
     if (isGhost && m.typ === 12) return false; /// если моб призрак,а атака обычного типа
-
+    if (isFlight && m.typ === 10) return false; /// если моб летающий,а атака земля типа
     return true;
   });
 
-  attack = usableAttacks[0];
+  attack = usableAttacks[0] ?? null;
 
   if (target === 100) {
     if (!usableAttacks.length) return null;
