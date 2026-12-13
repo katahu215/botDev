@@ -51,8 +51,9 @@ createEffect(() => {
   rootElement.classList.toggle("no-glass-effect", !settingsStore.glassEffect);
 });
 
-// const divDock = document.querySelector("#divDock") as HTMLElement;
-// divDock.style.paddingTop = "0";
+const body = document.body;
+body.style.padding = "0";
+body.style.setProperty("--dock-top", "calc(min(env(safe-area-inset-top), 0px))");
 
 document.body.appendChild(rootElement);
 render(() => <App />, appContainer);

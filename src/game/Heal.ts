@@ -344,7 +344,7 @@ const teleportArea = async (target: string): Promise<boolean | void> => {
   await toggleSwitch(true);
   toggleAutoConfirm();
 };
-const healingArea = async () => {
+export const healingArea = async () => {
   if (sessionStore.isGiveMonsters) {
     await backMonster();
     setSessionStore("isGiveMonsters", false);
@@ -374,7 +374,7 @@ const healingArea = async () => {
 
   await delayGo();
 
-  wait = waitForResponse("/do/pc/heal/poke");
+  wait = waitForResponse("/do/pc/heal");
   await ActionClick.handleContextClick({ searchText: "Лечить всех" });
   await wait;
 
