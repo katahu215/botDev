@@ -64,6 +64,8 @@ const NavigationMenu = () => {
         </Button>
         <Show when={sessionStore.permissions.isAdmin}>
           <Button class="Item" iconName="bug" onClick={() => log("Test")}></Button>
+          <Button class="Item" iconName="bug" onClick={() => log("Test")}></Button>
+
           <Button class="Item" iconName="bug" onClick={() => heal()}>
             Хил
           </Button>
