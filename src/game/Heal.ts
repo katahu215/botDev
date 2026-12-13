@@ -320,16 +320,14 @@ const teleportArea = async (target: string): Promise<boolean | void> => {
 
     wait = waitForResponse("/do/diary/tournaments/load");
 
-    await ActionClick.handleClick({ selector: ".panel.paneldiary .tabControls div", index: 4, mobileDocker: true });
+    await ActionClick.handleContextClick({ searchText: "Турниры", selector: ".panel.paneldiary .tabControls div", mobileDocker: true });
     await wait;
 
-    await delayGo();
-
-    await ActionClick.handleClick({ selector: ".panel.paneldiary .tabContent.tournaments .btnTelep", mobileDocker: true });
+    await delayInterface();
 
     wait = waitForResponse("/do/loc/teleparena");
-
-    await delayGo();
+    await ActionClick.handleClick({ selector: ".panel.paneldiary .tabContent.tournaments .btnTelep", mobileDocker: true });
+    await delayInterface();
 
     await ActionClick.handleContextClick({ searchText: `${target}`, mobileDocker: true });
     const result = await wait;
