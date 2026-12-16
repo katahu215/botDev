@@ -146,7 +146,7 @@ const ComboStep = (props: { slot: ComboKey; onEditAttack: (index: number) => voi
     <div class="Combo">
       <For each={settingsStore.combo[props.slot].steps}>
         {(step, index) => (
-          <div class="List">
+          <div class="List Item">
             <Show
               when={step.type === "swap"}
               fallback={
@@ -174,16 +174,16 @@ const ComboStep = (props: { slot: ComboKey; onEditAttack: (index: number) => voi
                 Сменить на:
               </Button>
             </Show>
-            <Button iconName="broom" class="Item" onClick={() => removeStep(props.slot, index())} />
+            <Button iconName="broom" class="Item" style={{ width: "auto" }} onClick={() => removeStep(props.slot, index())} />
           </div>
         )}
       </For>
 
-      <div class="List buttons-container">
-        <Button class="Item" onClick={() => addStep(props.slot, "attack")}>
+      <div class="List">
+        <Button class="Item cn" onClick={() => addStep(props.slot, "attack")}>
           + Атака
         </Button>
-        <Button class="Item" onClick={() => addStep(props.slot, "swap")}>
+        <Button class="Item cn" onClick={() => addStep(props.slot, "swap")}>
           + Смена
         </Button>
       </div>
