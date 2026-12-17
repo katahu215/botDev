@@ -29,8 +29,8 @@
   --color--widget: var(--color-hover);
   --color-switcher: white;
 
-  --color-island: rgba(255, 255, 255, 0.72);
-  --color-ground: rgb(255, 255, 255);
+  --color-island: rgb(255, 255, 255, 0.72);
+  --color-bg: rgb(255, 255, 255, 0.72);
   --filter-glass: blur(1.25rem) saturate(180%);
 
   --shadow-category: inset 0 1px 1px 0 rgba(255, 255, 255, 0.851), inset 0 -1px 0 0 rgba(255, 255, 255, 0.549), 0 1px 4px 0 rgba(0, 0, 0, 0.051);
@@ -50,8 +50,9 @@
   --color--widget: rgb(113, 117, 121);
   --color-switcher: rgb(33, 33, 33);
 
-  --color-island: rgba(33, 33, 33, 0.72);
-  --color-ground: rgb(33, 33, 33);
+  --color-bg: rgb(33, 33, 33, 0.72);
+
+  --color-island: var(--color-bg);
 
   --shadow-category: inset 0 1px 1px 0 rgba(255, 255, 255, 0.102), inset 0 -1px 0 0 rgba(255, 255, 255, 0.051), 0 1px 4px 0 rgba(0, 0, 0, 0.051);
 
@@ -62,10 +63,12 @@
 }
 :host(.no-glass-effect) {
   --filter-glass: none;
-  --color-island: rgb(242, 242, 242);
+  --color-island: rgb(255, 255, 255);
+  --color-bg: rgb(242, 242, 242);
 }
 :host([data-theme="dark"].no-glass-effect) {
-  --color-island: rgb(33, 33, 33);
+  --color-island: rgb(45, 40, 40);
+  --color-bg: rgb(33, 33, 33);
 }
 
 *,
