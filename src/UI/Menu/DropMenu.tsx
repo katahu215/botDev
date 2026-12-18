@@ -33,7 +33,7 @@ export const DropMenu = () => {
             )}
           </For>
 
-          <div style={{ "border-bottom": "1px solid #0000000d" }}></div>
+          <div style={{ "border-bottom": "1px solid var(--color--widget)" }}></div>
 
           <For each={monsterKeys()}>
             {(pokeId: any) => {

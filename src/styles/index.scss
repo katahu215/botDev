@@ -31,6 +31,7 @@
 
   --color-island: rgb(255, 255, 255, 0.72);
   --color-bg: rgb(255, 255, 255, 0.72);
+  --color-bg-drop: rgb(255, 255, 255);
   --filter-glass: blur(1.25rem) saturate(180%);
 
   --shadow-category: inset 0 1px 1px 0 rgba(255, 255, 255, 0.851), inset 0 -1px 0 0 rgba(255, 255, 255, 0.549), 0 1px 4px 0 rgba(0, 0, 0, 0.051);
@@ -51,6 +52,7 @@
   --color-switcher: rgb(33, 33, 33);
 
   --color-bg: rgb(33, 33, 33, 0.72);
+  --color-bg-drop: rgb(33, 33, 33);
 
   --color-island: var(--color-bg);
 

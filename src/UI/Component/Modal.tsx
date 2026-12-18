@@ -8,6 +8,7 @@ export type ModalProps = {
   id: string;
   isOpen: boolean;
   children: any;
+  class?: string;
   title?: any;
   headerClass?: string;
   draggable?: boolean;
@@ -37,7 +38,7 @@ const Modal = (props: ModalProps) => {
   };
 
   return (
-    <div class={buildClassName("Modal", props.draggable && "dragging")}>
+    <div class={buildClassName("Modal", props.class, props.draggable && "dragging")}>
       <Show when={!props.draggable}>
         <div class="backdrop" onClick={handleClose} />
       </Show>

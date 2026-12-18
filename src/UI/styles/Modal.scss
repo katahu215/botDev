@@ -29,6 +29,20 @@
     }
   }
 
+  &.setting {
+    .modal-dialog {
+      width: 400px;
+      .content {
+        max-height: initial;
+        flex-direction: initial;
+
+        &.custom-scroll {
+          overflow: hidden;
+        }
+      }
+    }
+  }
+
   .modal-dialog {
     width: 250px;
     border-radius: 1rem;
@@ -38,8 +52,8 @@
 
     .content {
       display: flex;
-      flex-direction: column;
       max-height: 35vh;
+      flex-direction: column;
       padding: 0.5rem;
       padding-inline-end: max(0.5rem - var(--scrollbar-width), 0px);
 
@@ -58,7 +72,21 @@
       width: auto;
     }
   }
+
   &.dragging {
     pointer-events: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .Modal {
+    &.setting {
+      .modal-dialog {
+        width: 250px;
+        .content {
+          flex-direction: column;
+        }
+      }
+    }
   }
 }

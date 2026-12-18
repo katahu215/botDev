@@ -6,7 +6,7 @@ import { modalService } from "../../Component/modalService";
 
 export const getTimerOptions = () => [
   {
-    id: 105,
+    id: 1002,
     title: "Отключение",
     children: (
       <>

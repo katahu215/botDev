@@ -1,11 +1,14 @@
 import { createEffect, createSignal, onCleanup, type JSX } from "solid-js";
+import { buildClassName } from "../../utils/buildClassName";
 
 export type SlideOption = {
   id: number;
+
   children: JSX.Element;
 };
 
 type StackSliderProps = {
+  class?: string;
   history: number[];
   options: SlideOption[];
 };
@@ -15,7 +18,6 @@ export const VirtualSlider = (props: StackSliderProps) => {
   const [leavingId, setLeavingId] = createSignal<number | null>(null);
   const [direction, setDirection] = createSignal<"forward" | "backward" | "">("");
 
-  // Анимируем только высоту
   const [height, setHeight] = createSignal<string>("auto");
 
   let enteringRef!: HTMLDivElement;
@@ -36,17 +38,18 @@ export const VirtualSlider = (props: StackSliderProps) => {
     setLeavingId(oldId);
     setDirection(isForward ? "forward" : "backward");
 
-    // Замеряем только высоту уходящего и входящего слайдов
     requestAnimationFrame(() => {
       if (!enteringRef || !leavingRef) return;
 
-      const oldHeight = leavingRef.scrollHeight;
-      const newHeight = enteringRef.scrollHeight;
+      const oldHeight = leavingRef.getBoundingClientRect().height;
+      const newHeight = enteringRef.getBoundingClientRect().height;
 
-      // 1. Фиксируем стартовую высоту уходящего слайда
+      // Если анимируете ширину на десктопе — аналогично:
+      // const oldWidth = leavingRef.getBoundingClientRect().width;
+      // const newWidth = enteringRef.getBoundingClientRect().width;
+
       setHeight(`${oldHeight}px`);
 
-      // 2. На следующем кадре запускаем переход к новой высоте
       requestAnimationFrame(() => {
         setHeight(`${newHeight}px`);
       });
@@ -57,7 +60,6 @@ export const VirtualSlider = (props: StackSliderProps) => {
       setLeavingId(null);
       setDirection("");
       setPrevHistory(currentStack);
-      // Возвращаем auto для динамического изменения высоты внутри слайда
       setHeight("auto");
     }, 300);
   });
@@ -71,18 +73,13 @@ export const VirtualSlider = (props: StackSliderProps) => {
   const renderSlide = (id: number) => props.options.find((opt) => opt.id === id)?.children;
 
   return (
-    <div
-      class={`Slider ${direction()}`}
-      style={{
-        height: height(),
-      }}
-    >
-      <div ref={enteringRef} class="slide entering">
+    <div class={buildClassName("Slider", `${direction()}`, props.class)} style={{ height: height() }}>
+      <div ref={enteringRef} class={buildClassName("slide entering custom-scroll")}>
         {renderSlide(activeId())}
       </div>
 
       {leavingId() !== null && (
-        <div ref={leavingRef} class="slide leaving">
+        <div ref={leavingRef} class={buildClassName("slide leaving custom-scroll")}>
           {renderSlide(leavingId()!)}
         </div>
       )}

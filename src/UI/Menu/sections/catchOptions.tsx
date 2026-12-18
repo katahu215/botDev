@@ -71,28 +71,6 @@ export const getCatchOptions = (pushScreen: (id: number) => void) => [
         </div>
 
         <div class="secondary-text">Пусто - текущим.</div>
-
-        {/* <div class="List">
-          <Button
-            class="Item values"
-            iconName="pen"
-            value={settingsStore.catch.maxCatch}
-            onClick={() =>
-              modalService.open(Confirm, {
-                title: "Относить",
-                noClose: true,
-                showInput: true,
-                isNumber: true,
-                inputPlaceholder: "число",
-                initialValue: settingsStore.catch.maxCatch,
-                onConfirm: (value: any) => save("maxCatch", value),
-              })
-            }
-          >
-            Относить:
-          </Button>
-        </div>
-        <div class="secondary-text">При 6 монстрах будет относить {settingsStore.catch.maxCatch} монстров в центр.</div> */}
       </>
     ),
   },

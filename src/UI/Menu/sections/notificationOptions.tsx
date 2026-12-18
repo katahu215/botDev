@@ -3,7 +3,7 @@ import Switcher from "../../Component/Switcher";
 
 export const getNotificationOptions = () => [
   {
-    id: 40,
+    id: 1001,
     title: "Уведомления",
     children: (
       <>

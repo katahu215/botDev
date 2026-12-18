@@ -6,7 +6,7 @@ import Switcher from "../../Component/Switcher";
 
 export const getHealOptions = () => [
   {
-    id: 100,
+    id: 50,
     title: "Лечение",
     children: (
       <div class="List">

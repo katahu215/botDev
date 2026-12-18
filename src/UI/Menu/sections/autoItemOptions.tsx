@@ -5,7 +5,7 @@ import RadioGroup from "../../Component/Radio";
 
 export const getAutoItemOptions = () => [
   {
-    id: 99,
+    id: 60,
     title: "Автоинвентарь",
     children: (
       <div class="List">

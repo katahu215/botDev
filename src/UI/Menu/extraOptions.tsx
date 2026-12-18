@@ -11,10 +11,10 @@ export const getExtraOptions = (pushScreen: (id: number) => void) => [
     title: "Дополнительно",
     children: (
       <div class="List">
-        <Button class="Item" onClick={() => pushScreen(40)} iconName="bell">
+        <Button class="Item" onClick={() => pushScreen(1001)} iconName="bell">
           Уведомления
         </Button>
-        <Button class="Item" onClick={() => pushScreen(105)} iconName="timer">
+        <Button class="Item" onClick={() => pushScreen(1002)} iconName="timer">
           Отключение
         </Button>
         <Switcher title="Ночной режим" checked={settingsStore.isDarkTheme} onChange={(value) => appService.updateSetting("isDarkTheme", value)} class="Item" />

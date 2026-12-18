@@ -9,11 +9,11 @@ import { getHealOptions } from "./sections/healOptions";
 import { getAutoItemOptions } from "./sections/autoItemOptions";
 import { getHalloweenOptions } from "./sections/halloweenOptions";
 import { sessionStore } from "../../utils/store";
-import { modalService } from "../Component/modalService";
 import { getExtraOptions } from "./extraOptions.tsx";
-import { ComboMenu } from "./ComboMenu.tsx";
+import { getComboOptions } from "./sections/comboOptions.tsx";
+import { isMobile } from "../../utils/useMediaQuery.ts";
 
-export type TestModalProps = {
+export type SettingMenuProps = {
   id: string;
   isOpen: boolean;
   onClose: () => void;
@@ -21,69 +21,75 @@ export type TestModalProps = {
   title?: string;
 };
 
-const TestModal = (props: TestModalProps): JSX.Element => {
+const SettingMenu = (props: SettingMenuProps): JSX.Element => {
   const [history, setHistory] = createSignal<number[]>([0]);
 
   const pushScreen = (id: number) => setHistory((prev) => [...prev, id]);
   const popScreen = () => setHistory((prev) => (prev.length > 1 ? prev.slice(0, -1) : prev));
 
+  const menuList = (
+    <div class="List">
+      <Button class="Item" onClick={() => pushScreen(1)} iconName="sword">
+        Бои
+      </Button>
+      <Button class="Item" onClick={() => pushScreen(20)} iconName="lvlUp">
+        Прокачка
+      </Button>
+      <Button class="Item" onClick={() => pushScreen(30)} iconName="fishing">
+        Ловля
+      </Button>
+      <Button class="Item" onClick={() => pushScreen(40)} iconName="routes">
+        Комбо
+      </Button>
+      <Button class="Item" onClick={() => pushScreen(50)} iconName="heal">
+        Лечение
+      </Button>
+      <Button class="Item" onClick={() => pushScreen(60)} iconName="auto-item">
+        Автоинвентарь
+      </Button>
+      <Button class="Item" onClick={() => pushScreen(1000)} iconName="list">
+        Дополнительно
+      </Button>
+      <Show when={sessionStore.permissions.isAdmin}>
+        <Button class="Item" onClick={() => pushScreen(110)} iconName="ghost">
+          Хэллоуин
+        </Button>
+      </Show>
+    </div>
+  );
+
   const options = [
     {
       id: 0,
       title: "Настройки",
-      children: (
-        <div class="List">
-          <Button class="Item" onClick={() => pushScreen(1)} iconName="sword">
-            Бои
-          </Button>
-          <Button class="Item" onClick={() => pushScreen(20)} iconName="lvlUp">
-            Прокачка
-          </Button>
-          <Button class="Item" onClick={() => pushScreen(30)} iconName="fishing">
-            Ловля
-          </Button>
-          <Button class="Item" onClick={() => modalService.open(ComboMenu)} iconName="routes">
-            Комбо
-          </Button>
-          <Button class="Item" onClick={() => pushScreen(100)} iconName="heal">
-            Лечение
-          </Button>
-          <Button class="Item" onClick={() => pushScreen(99)} iconName="auto-item">
-            Автоинвентарь
-          </Button>
-          <Button class="Item" onClick={() => pushScreen(1000)} iconName="list">
-            Дополнительно
-          </Button>
-
-          {/* <Button class="Item" onClick={() => pushScreen(110)} iconName="ghost">
-            Хэллоуин
-          </Button> */}
-          <Show when={sessionStore.permissions.isAdmin}>
-            <></>
-          </Show>
-        </div>
-      ),
+      children: <Show when={isMobile()}>{menuList}</Show>,
     },
     //
     ...getFightOptions(pushScreen),
     ...getLvlUpOptions(pushScreen),
     ...getCatchOptions(pushScreen),
-
-    ...getExtraOptions(pushScreen),
+    ...getComboOptions(pushScreen),
     ...getHealOptions(),
     ...getAutoItemOptions(),
 
+    ...getExtraOptions(pushScreen),
+
     ...getHalloweenOptions(),
   ];
+
   const activeScreen = createMemo(() => options.find((opt) => opt.id === history()[history().length - 1]));
   const handleTitle = createMemo(() => activeScreen()?.title);
   const handleBack = () => (history().length > 1 ? popScreen() : props.onClose());
 
   return (
-    <Modal {...props} title={handleTitle()} draggable onBack={history().length > 1 ? handleBack : undefined}>
-      <VirtualSlider history={history()} options={options} />
+    <Modal {...props} class="setting" title={handleTitle()} draggable onBack={history().length > 1 ? handleBack : undefined}>
+      <Show when={!isMobile()}>
+        <div class="left-menu">{menuList}</div>
+      </Show>
+
+      <VirtualSlider class="setting" history={history()} options={options} />
     </Modal>
   );
 };
 
-export default TestModal;
+export default SettingMenu;
