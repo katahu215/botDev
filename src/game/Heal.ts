@@ -42,15 +42,19 @@ const HEAL_ROUTES: HealRoutesMap = {
   450: {
     1: [450, 7, 9, 1, 3],
   },
+  // Дорога 3
   17: {
     1: [17, 10, 1, 3],
   },
+  // Дорога 8
   59: {
     1: [59, 47, 17, 10, 1, 3],
   },
+  // Ферма
   776: {
     1: [776, 59, 47, 17, 10, 1, 3],
   },
+  // Пасека
   779: {
     1: [779, 776, 59, 47, 17, 10, 1, 3],
   },
@@ -264,13 +268,36 @@ const HEAL_ROUTES: HealRoutesMap = {
     1: [722, 721, 720, 574, 566, 567],
   },
 };
+const HEAL_ROUTES_FLAUR: HealRoutesMap = {
+  // Дорога 3
+  17: {
+    1: [17, 47, 50],
+  },
+  // Дорога 8
+  59: {
+    1: [59, 47, 50],
+  },
+  // Пасека
+  779: {
+    1: [779, 776, 59, 47, 50],
+  },
+  // Ферма
+  776: {
+    1: [776, 59, 47, 50],
+  },
+};
 
 export const heal = async () => {
   await toggleSwitch(false);
 
   if (settingsStore.survival.useArenaHeal) return teleportArea("Арена Лиги Чемпионов");
 
-  const route = HEAL_ROUTES[sessionStore.locationId];
+  let route = null;
+  if (settingsStore.survival.useArenaFlaur) {
+    route = HEAL_ROUTES_FLAUR[sessionStore.locationId];
+  } else {
+    route = HEAL_ROUTES[sessionStore.locationId];
+  }
 
   if (!route) {
     if (document.querySelector(".btnLocHeal")) return await healLocation();

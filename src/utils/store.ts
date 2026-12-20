@@ -41,6 +41,7 @@ export const defaultSettings: UserSettings = {
     minHpPercent: 25,
     minPpPercent: 0,
     useArenaHeal: false,
+    useArenaFlaur: false,
   },
 
   alerts: {

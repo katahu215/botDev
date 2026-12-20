@@ -30,6 +30,7 @@ export const getHealOptions = () => [
         </Button>
 
         <Switcher title="Через арену ЛЧ" checked={settingsStore.survival.useArenaHeal} onChange={(value) => appService.updateSetting("survival", "useArenaHeal", value)} class="Item" />
+        <Switcher title="Через Флауренцию" checked={settingsStore.survival.useArenaFlaur} onChange={(value) => appService.updateSetting("survival", "useArenaFlaur", value)} class="Item" />
       </div>
     ),
   },
