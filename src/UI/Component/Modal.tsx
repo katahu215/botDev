@@ -30,11 +30,12 @@ const Modal = (props: ModalProps) => {
   const handleClose = () => {
     if (props.freeze) return;
 
-    if (isBack() && props.onBack) {
-      props.onBack();
-    } else if (props.onClose) {
-      props.onClose();
-    }
+    if (props.onClose) props.onClose();
+  };
+
+  const handleBack = () => {
+    if (props.freeze) return;
+    if (props.onBack) props.onBack();
   };
 
   return (
@@ -47,7 +48,11 @@ const Modal = (props: ModalProps) => {
           <div class="modal-dialog">
             <div class={buildClassName("header", props.headerClass)}>
               <Show when={!props.noClose}>
-                <Button class="round close" iconName={buildClassName(isBack() ? "arrow-left" : "close")} onClick={handleClose} />
+                <Button class="round close" iconName={"close"} onClick={handleClose} />
+
+                <Show when={isBack()}>
+                  <Button class="round close" iconName={"arrow-left"} onClick={handleBack} />
+                </Show>
               </Show>
               <div ref={refHandle} class="title">
                 {props.title}
