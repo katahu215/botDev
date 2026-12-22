@@ -287,13 +287,17 @@ const HEAL_ROUTES_FLAUR: HealRoutesMap = {
   },
 };
 
+const routesFlaur = [17, 59, 779, 776];
+
 export const heal = async () => {
   await toggleSwitch(false);
+
+  const isFlaur = routesFlaur.includes(sessionStore.locationId);
 
   if (settingsStore.survival.useArenaHeal) return teleportArea("Арена Лиги Чемпионов");
 
   let route = null;
-  if (settingsStore.survival.useArenaFlaur) {
+  if (isFlaur && settingsStore.survival.useArenaFlaur) {
     route = HEAL_ROUTES_FLAUR[sessionStore.locationId];
   } else {
     route = HEAL_ROUTES[sessionStore.locationId];
