@@ -297,7 +297,7 @@ export const heal = async () => {
   if (settingsStore.survival.useArenaHeal) return teleportArea("Арена Лиги Чемпионов");
 
   let route = null;
-  if (isFlaur && settingsStore.survival.useArenaFlaur) {
+  if (isFlaur && settingsStore.survival.useFlaur) {
     route = HEAL_ROUTES_FLAUR[sessionStore.locationId];
   } else {
     route = HEAL_ROUTES[sessionStore.locationId];

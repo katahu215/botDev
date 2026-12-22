@@ -95,7 +95,7 @@ export interface UserSettings {
     minHpPercent: number;
     minPpPercent: number;
     useArenaHeal: boolean;
-    useArenaFlaur: boolean;
+    useFlaur: boolean;
   };
 
   alerts: {
