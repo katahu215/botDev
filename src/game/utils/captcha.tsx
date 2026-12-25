@@ -20,7 +20,7 @@ const requestCaptchaSolution = async ({ sitekey, pageurl, apiKey }: { sitekey: s
   if (!apiKey) return { success: false, error: "API key is missing" };
 
   try {
-    const createRes = await fetch("https://api.capmonster.cloud/createTask", {
+    const createRes = await fetch("https://ru.api.capmonster.cloud/createTask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -46,7 +46,7 @@ const requestCaptchaSolution = async ({ sitekey, pageurl, apiKey }: { sitekey: s
     for (let i = 0; i < 30; i++) {
       await new Promise((resolve) => setTimeout(resolve, 3000));
 
-      const resultRes = await fetch("https://api.capmonster.cloud/getTaskResult", {
+      const resultRes = await fetch("https://ru.api.capmonster.cloud/getTaskResult", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -136,23 +136,33 @@ const dispatchGoogleCallback = async (token: string) => {
 };
 
 // Рекурсивный поиск callback-функций внутри инстансов виджета
-const executeCallbackRecursively = (obj: any, token: string, depth = 0) => {
-  if (!obj || depth > 5) return;
+const executeCallbackRecursively = (root: any, token: string): boolean => {
+  const seen = new Set<any>();
+  const queue: Array<{ obj: any; depth: number }> = [{ obj: root, depth: 0 }];
+  let called = false;
 
-  for (const key in obj) {
-    if (Object.prototype.hasOwnProperty.call(obj, key)) {
-      const val = obj[key];
-      if (typeof val === "function" && (key === "callback" || key === "l")) {
+  while (queue.length) {
+    const { obj, depth } = queue.shift()!;
+    if (!obj || typeof obj !== "object" || seen.has(obj) || depth > 6) continue;
+    seen.add(obj);
+
+    for (const k of Object.keys(obj)) {
+      const v = obj[k];
+      if (k === "callback" && typeof v === "function" && v.length <= 1) {
         try {
-          val(token);
-        } catch (err) {
-          console.error("Ошибка выполнения callback:", err);
-        }
-      } else if (typeof val === "object" && val !== null) {
-        executeCallbackRecursively(val, token, depth + 1);
+          v(token);
+          called = true;
+        } catch {}
+      }
+    }
+    for (const k of Object.keys(obj)) {
+      const v = obj[k];
+      if (typeof v === "object" && v !== null && !seen.has(v)) {
+        queue.push({ obj: v, depth: depth + 1 });
       }
     }
   }
+  return called;
 };
 
 const CaptchaModal = (props: ModalProps) => {

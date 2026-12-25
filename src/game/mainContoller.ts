@@ -11,7 +11,7 @@ import { toggleSwitch } from "./utils/toggleSwitch";
 import { comboAttack } from "./ComboAttack";
 
 const reaction: Record<number, () => void> = {
-  1: () => () => log("Напал редкий монстр."),
+  1: () => log("Напал редкий монстр."),
   2: () => (settingsStore.leveling.targetMonsterId ? upLvl() : Attack({ targetAttack: settingsStore.battle.attackSkillId })),
   3: () => () => {},
   4: () => surrender(),
