@@ -32,7 +32,7 @@ export const upLvl = async () => {
     if (!(await ActionClick.handleClickAttack(attack.num, true))) return false;
 
     const result = await waiter;
-    const monster = result.object.find((m: any) => m.id === settingsStore.leveling.targetMonsterId);
+    const monster = result.object.pokes.find((m: any) => m.id === settingsStore.leveling.targetMonsterId);
     if (!monster) return log("С собой нету монстра или он умер."); //// монстра c собой нет
 
     await delayAttack();
