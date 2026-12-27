@@ -40,7 +40,9 @@ export const upLvl = async () => {
     if (monster.lvl >= settingsStore.leveling.maxLevel) return log("Достигнут необходимый уровень.");
     if ((monster.hp / monster.hp_max) * 100 <= 50) return Attack({ targetAttack: 100, isHeal: true });
 
-    const monsterIndex = Array.from(document.querySelectorAll(".divContext .divElements .divElement.clickable")).findIndex((m) => Number(m.querySelector(".poke")?.getAttribute("data-p-id")) === Number(settingsStore.leveling.maxLevel));
+    const monsterIndex = Array.from(document.querySelectorAll(".divContext .divElements .divElement.clickable")).findIndex(
+      (m) => Number(m.querySelector(".poke")?.getAttribute("data-p-id")) === Number(settingsStore.leveling.targetMonsterId),
+    );
     if (monsterIndex === -1) continue;
 
     waiter = waitForResponse("/do/fight/attack");
