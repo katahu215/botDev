@@ -280,6 +280,10 @@ const HEAL_ROUTES: HealRoutesMap = {
   722: {
     1: [722, 721, 720, 574, 566, 567],
   },
+  // Предгорье Синнабунга
+  886: {
+    1: [886, 795],
+  },
 };
 const HEAL_ROUTES_FLAUR: HealRoutesMap = {
   // Дорога 3
