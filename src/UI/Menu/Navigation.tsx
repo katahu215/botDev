@@ -61,7 +61,6 @@ const NavigationMenu = () => {
           Дроп
         </Button>
         <Show when={sessionStore.permissions.isAdmin}>
-          <span>v 0.12</span>
           {/* <Button class="Item" iconName="bug" onClick={() => {}}></Button> */}
 
           <Button class="Item" iconName="bug" onClick={() => log("Тестовый вариант")}>
