@@ -1,20 +1,25 @@
-import { delayInterface } from "../../utils/sleep";
-import { sessionStore } from "../../utils/store";
+// export const toggleSwitch = async (pressed: boolean) => {
+//   let button = null;
 
-export const toggleSwitch = async (pressed: boolean) => {
-  let button = null;
+//   if (sessionStore.isMobile) {
+//     button = document.querySelector<HTMLElement>("#divDockUpper .btnSwitchWilds");
+//   } else {
+//     button = document.querySelector<HTMLElement>("#divInputButtons .btnSwitchWilds");
+//   }
 
-  if (sessionStore.isMobile) {
-    button = document.querySelector<HTMLElement>("#divDockUpper .btnSwitchWilds");
-  } else {
-    button = document.querySelector<HTMLElement>("#divInputButtons .btnSwitchWilds");
-  }
+//   const isPressed = button?.classList.contains("pressed") ?? false;
 
-  const isPressed = button?.classList.contains("pressed") ?? false;
+//   await delayInterface();
+//   if (pressed !== isPressed && button) {
+//     // await ActionClick.handleClick("#divInputButtons .btnSwitchWilds");
+//     return button.click();
+//   }
+// };
 
-  await delayInterface();
-  if (pressed !== isPressed && button) {
-    // await ActionClick.handleClick("#divInputButtons .btnSwitchWilds");
-    return button.click();
-  }
+export const toggleSwitch = (pressed: boolean) => {
+  const btn = document.querySelector(".btnSwitchWilds") as HTMLElement;
+
+  const isPressed = btn?.classList.contains("pressed");
+
+  if (pressed !== isPressed && btn) return btn.click();
 };

@@ -311,7 +311,7 @@ export const heal = async () => {
 
   const isFlaurRoute = routesFlaur.includes(sessionStore.locationId);
 
-  if (settingsStore.survival.useArenaHeal) return teleportArea("Арена Лиги Чемпионов");
+  if (settingsStore.survival.useArenaHeal) return teleport();
 
   let route = null;
   if (isFlaurRoute && settingsStore.survival.useFlaur) {
@@ -344,20 +344,17 @@ export const heal = async () => {
   await toggleSwitch(true);
 };
 
-const teleportArea = async (target: string): Promise<boolean | void> => {
-  if (target === "Арена Лиги Чемпионов") toggleAutoConfirm("Вы будете перенесены на локацию - Арена Лиги Чемпионов");
-  if (target === "Возврат на локацию") toggleAutoConfirm("Вы хотите вернуться на локацию, из которой вы переместились на арену?");
+const teleport = async () => {
+  toggleAutoConfirm("Вы будете перенесены на локацию - Арена Лиги Чемпионов");
+
+  if (sessionStore.isMobile) {
+    if (!document.querySelector("#divDock")?.classList.contains("active")) {
+      await ActionClick.handleClick({ selector: "#divDock .btnDockDevice", mobileDocker: true });
+      await delayInterface();
+    }
+  }
 
   for (let i = 0; i < 3; i++) {
-    await delayGo();
-
-    if (sessionStore.isMobile) {
-      if (!document.querySelector("#divDock")?.classList.contains("active")) {
-        await ActionClick.handleClick({ selector: "#divDock .btnDockDevice", mobileDocker: true });
-        await delayInterface();
-      }
-    }
-
     let wait = waitForResponse("/do/diary");
     if (document.querySelectorAll(".divDockIn .icon")[6].classList.contains("active")) {
       await ActionClick.handleClick({ selector: ".divDockIn .dockitem", index: 6, mobileDocker: true });
@@ -365,19 +362,21 @@ const teleportArea = async (target: string): Promise<boolean | void> => {
     }
     await ActionClick.handleClick({ selector: ".divDockIn .dockitem", index: 6, mobileDocker: true });
     await wait;
-
-    wait = waitForResponse("/do/diary/tournaments/load");
-
-    await ActionClick.handleContextClick({ searchText: "Турниры", selector: ".panel.paneldiary .tabControls div", mobileDocker: true });
-    await wait;
-
     await delayInterface();
 
-    wait = waitForResponse("/do/loc/teleparena");
+    //
+    wait = waitForResponse("/do/diary/tournaments/load");
+    await ActionClick.handleContextClick({ searchText: "Турниры", selector: ".panel.paneldiary .tabControls .tabtitle", mobileDocker: true });
+    await wait;
+    await delayInterface();
+    //
+
     await ActionClick.handleClick({ selector: ".panel.paneldiary .tabContent.tournaments .btnTelep", mobileDocker: true });
     await delayInterface();
 
-    await ActionClick.handleContextClick({ searchText: `${target}`, mobileDocker: true });
+    //
+    wait = waitForResponse("/do/loc/teleparena");
+    await ActionClick.handleContextClick({ searchText: "Арена Лиги Чемпионов", mobileDocker: true });
     const result = await wait;
 
     if (result.code === 400 && !(await surrender())) {
@@ -387,12 +386,25 @@ const teleportArea = async (target: string): Promise<boolean | void> => {
     if (result.code === 500) break;
   }
 
-  if (target === "Арена Лиги Чемпионов") return healingArea();
+  healArea();
+};
 
-  await toggleSwitch(true);
+const teleportBack = async () => {
+  toggleAutoConfirm("Вы хотите вернуться на локацию, из которой вы переместились на арену?");
+
+  await ActionClick.handleClick({ selector: ".divCompetePanel .button.justicon:has(span.icon-more)" });
+
+  await delayGo();
+
+  const wait = waitForResponse("/do/pc/heal/load");
+  await ActionClick.handleContextClick({ searchText: "Возврат на локацию" });
+  await wait;
+  await delayInterface();
+
   toggleAutoConfirm();
 };
-export const healingArea = async () => {
+
+const healArea = async () => {
   if (sessionStore.isGiveMonsters) {
     await backMonster();
     setSessionStore("isGiveMonsters", false);
@@ -407,8 +419,7 @@ export const healingArea = async () => {
     await wait;
 
     await delayGo();
-
-    return teleportArea("Возврат на локацию");
+    return teleportBack();
   }
 
   await ActionClick.handleClick({ selector: ".divCompetePanel .button.justicon:has(span.icon-more)" });
@@ -418,16 +429,13 @@ export const healingArea = async () => {
   wait = waitForResponse("/do/pc/heal/load");
   await ActionClick.handleContextClick({ searchText: "Лечение монстров" });
   const result = await wait;
-  if (result.code === 400) return teleportArea("Возврат на локацию");
+  if (result.code === 400) return teleportBack();
 
   await delayGo();
 
   wait = waitForResponse("/do/pc/heal");
   await ActionClick.handleContextClick({ searchText: "Лечить всех" });
   await wait;
-
-  teleportArea("Возврат на локацию");
-  return;
 };
 
 const backMonster = async () => {

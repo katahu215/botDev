@@ -7,9 +7,8 @@ import { sessionStore, setSessionStore } from "../../utils/store";
 import { mainController } from "../../game/mainContoller";
 import { toggleDropMenu } from "./DropMenu";
 import { createSignal, Show } from "solid-js";
-import { heal } from "../../game/heal";
 import { toggleSwitch } from "../../game/utils/toggleSwitch";
-
+import { log } from "../../utils/logger";
 const [navigationOpen, setNavigationMenuOpen] = createSignal(false);
 export const toggleNavigationMenu = () => setNavigationMenuOpen((v) => !v);
 
@@ -64,7 +63,7 @@ const NavigationMenu = () => {
         <Show when={sessionStore.permissions.isAdmin}>
           {/* <Button class="Item" iconName="bug" onClick={() => {}}></Button> */}
 
-          <Button class="Item" iconName="bug" onClick={() => heal()}>
+          <Button class="Item" iconName="bug" onClick={() => log("Тестовый вариант")}>
             Хил
           </Button>
         </Show>
