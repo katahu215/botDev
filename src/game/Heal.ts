@@ -402,6 +402,7 @@ const teleportBack = async () => {
   await delayInterface();
 
   toggleAutoConfirm();
+  toggleSwitch(true);
 };
 
 const healArea = async () => {
