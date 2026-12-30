@@ -5,7 +5,6 @@ import { toggleAutoConfirm } from "./utils/toggleAutoConfirm.ts";
 import { waitForResponse } from "../utils/websocket.ts";
 import { log } from "../utils/logger.ts";
 import { surrender } from "./surrender.ts";
-import { toggleSwitch } from "./utils/toggleSwitch.ts";
 import { ActionClick } from "./utils/useClick.ts";
 
 interface HealRoutesMap {
@@ -307,8 +306,6 @@ const HEAL_ROUTES_FLAUR: HealRoutesMap = {
 const routesFlaur = [17, 59, 779, 776];
 
 export const heal = async () => {
-  await toggleSwitch(false);
-
   const isFlaurRoute = routesFlaur.includes(sessionStore.locationId);
 
   if (settingsStore.survival.useArenaHeal) return teleport();
@@ -340,8 +337,6 @@ export const heal = async () => {
   } else {
     for (let i = route[1].length - 2; i >= 0; i--) await clickGo(route[1][i]);
   }
-
-  await toggleSwitch(true);
 };
 
 const teleport = async () => {
@@ -402,7 +397,6 @@ const teleportBack = async () => {
   await delayInterface();
 
   toggleAutoConfirm();
-  toggleSwitch(true);
 };
 
 const healArea = async () => {

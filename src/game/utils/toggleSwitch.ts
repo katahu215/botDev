@@ -1,6 +1,8 @@
 // export const toggleSwitch = async (pressed: boolean) => {
 //   let button = null;
 
+import { delayInterface } from "../../utils/sleep";
+
 //   if (sessionStore.isMobile) {
 //     button = document.querySelector<HTMLElement>("#divDockUpper .btnSwitchWilds");
 //   } else {
@@ -16,10 +18,11 @@
 //   }
 // };
 
-export const toggleSwitch = (pressed: boolean) => {
+export const toggleSwitch = async (pressed: boolean) => {
   const btn = document.querySelector(".btnSwitchWilds") as HTMLElement;
 
   const isPressed = btn?.classList.contains("pressed");
 
+  await delayInterface();
   if (pressed !== isPressed && btn) return btn.click();
 };

@@ -7,7 +7,6 @@ import { upLvl } from "./upLvl";
 
 import { surrender } from "./surrender";
 import { catchAttack } from "./catch";
-import { toggleSwitch } from "./utils/toggleSwitch";
 import { comboAttack } from "./ComboAttack";
 
 const reaction: Record<number, () => void> = {
@@ -26,8 +25,6 @@ const reaction: Record<number, () => void> = {
 };
 
 export const mainController = async () => {
-  if (sessionStore.isEnabled) await toggleSwitch(true);
-
   if (sessionStore.isEnabled && !sessionStore.isBattleFinished) {
     const monster = monstersStore[sessionStore.opponentMonster.sp_id];
     if (!monster) return log("Сообщите об отсутствии монстра в базе!");

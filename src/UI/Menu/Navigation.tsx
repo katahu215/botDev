@@ -20,8 +20,7 @@ const NavigationMenu = () => {
           class="Item"
           iconName="sword"
           onClick={() => {
-            if (sessionStore.isEnabled) return;
-
+            toggleSwitch(true);
             setSessionStore("isEnabled", true);
             mainController();
           }}

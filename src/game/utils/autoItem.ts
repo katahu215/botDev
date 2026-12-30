@@ -2,7 +2,6 @@ import { log } from "../../utils/logger";
 import { delay, delayInterface } from "../../utils/sleep";
 import { sessionStore, settingsStore } from "../../utils/store";
 import { waitForResponse } from "../../utils/websocket";
-import { toggleSwitch } from "./toggleSwitch";
 import { ActionClick } from "./useClick";
 
 let isRunning = false;
@@ -11,7 +10,6 @@ let timeoutId: ReturnType<typeof setTimeout> | null = null;
 export const autoItem = async () => {
   if (isRunning) return;
   isRunning = true;
-  await toggleSwitch(false);
 
   try {
     if (timeoutId !== null) {
@@ -71,7 +69,6 @@ export const autoItem = async () => {
     if (document.querySelectorAll(".divDockIn img")[2].classList.contains("active")) {
       document.querySelectorAll<HTMLElement>(".divDockIn .icon")[2]?.click();
     }
-    await toggleSwitch(true);
     isRunning = false;
   }
 };
