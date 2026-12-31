@@ -9,6 +9,7 @@ import { toggleDropMenu } from "./DropMenu";
 import { createSignal, Show } from "solid-js";
 import { toggleSwitch } from "../../game/utils/toggleSwitch";
 import { log } from "../../utils/logger";
+import { logoutUser } from "../../utils/auth";
 const [navigationOpen, setNavigationMenuOpen] = createSignal(false);
 export const toggleNavigationMenu = () => setNavigationMenuOpen((v) => !v);
 
@@ -60,7 +61,7 @@ const NavigationMenu = () => {
           Дроп
         </Button>
         <Show when={sessionStore.permissions.isAdmin}>
-          {/* <Button class="Item" iconName="bug" onClick={() => {}}></Button> */}
+          <Button class="Item" iconName="bug" onClick={() => logoutUser()}></Button>
 
           <Button class="Item" iconName="bug" onClick={() => log("Тестовый вариант")}>
             Хил

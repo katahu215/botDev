@@ -244,3 +244,16 @@ export const registerUser = async (name: string, pass: string) => {
     isRegistering = false;
   }
 };
+
+export const logoutUser = async () => {
+  try {
+    await signOut(auth);
+    syncedUid = null;
+    inflightSync = null;
+    setIsAuthorized(false);
+    modalService.open(AuthorizationMenu, { freeze: true });
+    return { success: true };
+  } catch {
+    return { success: false, error: "Не удалось выйти из аккаунта" };
+  }
+};
