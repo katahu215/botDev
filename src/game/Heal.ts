@@ -431,6 +431,8 @@ const healArea = async () => {
   wait = waitForResponse("/do/pc/heal");
   await ActionClick.handleContextClick({ searchText: "Лечить всех" });
   await wait;
+
+  teleportBack();
 };
 
 const backMonster = async () => {
