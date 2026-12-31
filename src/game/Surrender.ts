@@ -20,6 +20,5 @@ export const surrender = async () => {
 
   await ActionClick.handleContextClick({ searchText: "Закрыть", selector: "#divFightButtons .button.withtext" });
 
-  toggleAutoConfirm();
   return true;
 };

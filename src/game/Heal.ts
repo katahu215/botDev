@@ -374,10 +374,7 @@ const teleport = async () => {
     await ActionClick.handleContextClick({ searchText: "Арена Лиги Чемпионов", mobileDocker: true });
     const result = await wait;
 
-    if (result.code === 400 && !(await surrender())) {
-      toggleAutoConfirm();
-      return false;
-    }
+    if (result.code === 400 && !(await surrender())) return false;
     if (result.code === 500) break;
   }
 
@@ -395,8 +392,6 @@ const teleportBack = async () => {
   await ActionClick.handleContextClick({ searchText: "Возврат на локацию" });
   await wait;
   await delayInterface();
-
-  toggleAutoConfirm();
 };
 
 const healArea = async () => {
