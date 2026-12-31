@@ -5,14 +5,9 @@ export const toggleAutoConfirm = (text?: string) => {
   if (originalConfirm) {
     window.confirm = originalConfirm;
     originalConfirm = null;
-
-    console.log("[AutoConfirm] Предыдущий перехват сброшен");
   }
 
-  if (!text) {
-    console.log("[AutoConfirm] Перехват отключён");
-    return;
-  }
+  if (!text) return;
 
   // Сохраняем оригинальную функцию
   originalConfirm = window.confirm;
@@ -21,22 +16,8 @@ export const toggleAutoConfirm = (text?: string) => {
     const received = String(message);
     const matched = received.includes(text);
 
-    console.log("[AutoConfirm] Вызов confirm:", {
-      expected: text,
-      received,
-      matched,
-      stack: new Error().stack,
-    });
-
-    if (matched) {
-      console.log("[AutoConfirm] Совпадение! Возвращаем TRUE");
-      return true;
-    }
-
-    console.log("[AutoConfirm] Совпадения нет, вызываем ORIGINAL");
+    if (matched) return true;
 
     return originalConfirm!.apply(this, [message]);
   };
-
-  console.log("[AutoConfirm] Перехват установлен:", text);
 };
