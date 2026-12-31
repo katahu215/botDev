@@ -11,8 +11,19 @@ export const toggleAutoConfirm = (text?: string) => {
   originalConfirm = window.confirm;
 
   window.confirm = function (message) {
-    if (String(message).includes(text)) return true;
+    const received = String(message);
+    const matched = received.includes(text);
+
+    console.log("[AutoConfirm]", {
+      expected: text,
+      received,
+      matched,
+    });
+
+    if (matched) return true;
 
     return originalConfirm!.apply(this, [message]);
   };
+
+  console.log("[AutoConfirm] Перехват установлен");
 };
