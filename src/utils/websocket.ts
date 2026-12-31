@@ -5,7 +5,7 @@ import { setSessionStore, sessionStore, settingsStore } from "./store";
 import { calculateType } from "./calculateType";
 
 const posting = (txt: string) => {
-  if (settingsStore.alerts.isEnabled) setSessionStore("isEnabled", false);
+  if (settingsStore.alerts.isStopBotOnAlert) setSessionStore("isEnabled", false);
   log(txt);
 };
 const parseDropText = (text: string) => {

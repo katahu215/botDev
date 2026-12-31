@@ -1,7 +1,6 @@
 let originalConfirm: typeof window.confirm | null = null;
 
 export const toggleAutoConfirm = (text?: string) => {
-  // Сбрасываем предыдущий перехват
   if (originalConfirm) {
     window.confirm = originalConfirm;
     originalConfirm = null;
@@ -9,7 +8,6 @@ export const toggleAutoConfirm = (text?: string) => {
 
   if (!text) return;
 
-  // Сохраняем оригинальную функцию
   originalConfirm = window.confirm;
 
   window.confirm = function (message) {
