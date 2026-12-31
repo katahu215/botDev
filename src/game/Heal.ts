@@ -428,7 +428,7 @@ const healArea = async () => {
 
   await delayGo();
 
-  wait = waitForResponse("/do/pc/heal");
+  wait = waitForResponse("/do/pc/heal/poke");
   await ActionClick.handleContextClick({ searchText: "Лечить всех" });
   await wait;
 
