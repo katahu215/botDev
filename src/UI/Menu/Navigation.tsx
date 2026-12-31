@@ -62,7 +62,7 @@ const NavigationMenu = () => {
         </Button>
         <Show when={sessionStore.permissions.isAdmin}>
           <Button class="Item" iconName="bug" onClick={() => logoutUser()}></Button>
-
+          <Button>none</Button>
           <Button class="Item" iconName="bug" onClick={() => heal()}>
             Хил
           </Button>
