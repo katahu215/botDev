@@ -146,13 +146,13 @@ export const getCatchOptions = (pushScreen: (id: number) => void) => [
     children: (
       <>
         <div class="List">
-          <Switcher title="Поимка" checked={settingsStore.catch.shine.isEnabled} onChange={(value) => appService.updateSetting("catch", "semantFilter", "shine", "isEnabled", value)} class="Item" />{" "}
+          <Switcher title="Поимка" checked={settingsStore.catch.shine.isEnabled} onChange={(value) => appService.updateSetting("catch", "shine", "shine", "isEnabled", value)} class="Item" />{" "}
         </div>
 
         <div class="secondary-text">Ловит всех доступных к поимки шайни, супершайни, shadow, escaped на даркбол.</div>
 
         <div class="List">
-          <Switcher title="Супердаркбол" checked={settingsStore.catch.shine.useSuperBall} onChange={(value) => appService.updateSetting("catch", "semantFilter", "shine", "useSuperBall", value)} class="Item" />{" "}
+          <Switcher title="Супердаркбол" checked={settingsStore.catch.shine.useSuperBall} onChange={(value) => appService.updateSetting("catch", "shine", "shine", "useSuperBall", value)} class="Item" />{" "}
         </div>
         <div class="secondary-text">Ловит супершайни только на супердаркбол.</div>
       </>
